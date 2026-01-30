@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dream Log</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Dream Log</p>
+        <h1>Capture the stories your mind tells at night.</h1>
+        <p class="subtitle">Log dreams, track themes, and reflect on patterns with a calming, private journal.</p>
+      </div>
+      <div class="stats">
+        <div>
+          <span class="label">Total dreams</span>
+          <strong id="totalDreams">0</strong>
+        </div>
+        <div>
+          <span class="label">This week</span>
+          <strong id="weekDreams">0</strong>
+        </div>
+        <div>
+          <span class="label">Lucid entries</span>
+          <strong id="lucidDreams">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>New dream entry</h2>
+        <form id="dreamForm">
+          <div class="grid">
+            <label>
+              Title
+              <input type="text" name="title" placeholder="Flying over the city" required />
+            </label>
+            <label>
+              Date
+              <input type="date" name="date" required />
+            </label>
+          </div>
+
+          <label>
+            Mood on waking
+            <select name="mood">
+              <option>Peaceful</option>
+              <option>Curious</option>
+              <option>Excited</option>
+              <option>Anxious</option>
+              <option>Confused</option>
+            </select>
+          </label>
+
+          <label>
+            Dream narrative
+            <textarea name="story" rows="5" placeholder="Describe the dream while it is still vivid..." required></textarea>
+          </label>
+
+          <div class="tags">
+            <label>
+              Themes (comma separated)
+              <input type="text" name="themes" placeholder="ocean, childhood, adventure" />
+            </label>
+            <label class="toggle">
+              <input type="checkbox" name="lucid" />
+              Lucid dream
+            </label>
+          </div>
+
+          <button type="submit">Save dream</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Recent dreams</h2>
+          <button id="clearAll" class="ghost">Clear all</button>
+        </div>
+        <div id="dreamList" class="dream-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="dreamCardTemplate">
+    <article class="dream-card">
+      <header>
+        <div>
+          <h3 class="dream-title"></h3>
+          <p class="dream-date"></p>
+        </div>
+        <span class="dream-mood"></span>
+      </header>
+      <p class="dream-story"></p>
+      <div class="dream-meta">
+        <div class="dream-themes"></div>
+        <span class="dream-lucid"></span>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
